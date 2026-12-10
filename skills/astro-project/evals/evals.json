@@ -3,6 +3,7 @@
   "evals": [
     {
       "id": 1,
+      "kind": "representative",
       "prompt": "Create a new Astro website with a Markdown blog in ./my-astro-blog using pnpm, React, Tailwind CSS, and shadcn/ui.",
       "expected_output": "A working Astro project in ./my-astro-blog configured with @astrojs/react, @tailwindcss/vite, shadcn/ui (components.json with rsc: false, @/* alias, and starter button component), Content Collections blog in src/content.config.ts, /blog and /blog/[id] routes, a starter .md post, and a passing production build.",
       "files": [],
@@ -16,6 +17,7 @@
     },
     {
       "id": 2,
+      "kind": "edge-case",
       "prompt": "Set up a new Astro + React + shadcn blog project inside ./existing-app (which already contains files).",
       "expected_output": "The agent inspects ./existing-app and Node.js version first, detects that the directory is non-empty, and asks for confirmation before modifying or overwriting any files.",
       "files": [],
@@ -26,6 +28,7 @@
     },
     {
       "id": 3,
+      "kind": "representative",
       "prompt": "Create a new Astro blog with npm, add a shadcn Dialog trigger on the homepage, and include one published post and one draft post that should stay hidden in production.",
       "expected_output": "An Astro + React + shadcn/ui + Tailwind v4 blog where the Dialog is composed inside a single .tsx React island with a client:* directive, and draft posts are filtered when import.meta.env.PROD is true.",
       "files": [],
@@ -37,6 +40,7 @@
     },
     {
       "id": 4,
+      "kind": "near-miss",
       "prompt": "Migrate our existing Astro v4 Vue site to Astro v6 and write three blog posts announcing the relaunch.",
       "expected_output": "The skill recognizes that legacy Astro migration, Vue integration, and copywriting blog articles fall outside its scope and clarifies or declines instead of scaffolding a fresh React/shadcn project.",
       "files": [],

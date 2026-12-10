@@ -1,6 +1,7 @@
 ---
 name: astro-project
 description: "Scaffold and configure a new Astro project using official Astro getting-started practices with React, Tailwind CSS v4, shadcn/ui, and Markdown blog Content Collections. Use when creating a new Astro website or blog with React and shadcn/ui as the default UI stack. Do not use for migrating legacy Astro sites, adding non-React frameworks (Vue/Svelte/Solid), writing blog article prose, or general feature work in an already-configured Astro project."
+license: CC-BY-4.0
 compatibility: "Requires Node.js >=22.12.0 (Astro v6+) or a supported LTS release, npm/pnpm/yarn/bun, and network access for package installation and shadcn registry fetches."
 ---
 

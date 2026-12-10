@@ -3,6 +3,7 @@
   "evals": [
     {
       "id": 1,
+      "kind": "representative",
       "prompt": "Install Impeccable non-interactively in ./web-app for Claude Code and Cursor at project scope, initialize PRODUCT.md and DESIGN.md, and verify the setup.",
       "expected_output": "Runs or provides the exact non-interactive `npx impeccable install -y --providers=claude,cursor --scope=project` command, reminds the user to reload/restart the harnesses, guides `/impeccable init` (PRODUCT.md) and `/impeccable document` (DESIGN.md), and verifies the setup with `scripts/verify-impeccable-setup.sh`.",
       "files": [],
@@ -14,6 +15,7 @@
     },
     {
       "id": 2,
+      "kind": "representative",
       "prompt": "Our existing Astro marketing page looks generic and cluttered on mobile. How should we use Impeccable to diagnose and redesign it without losing our brand styling?",
       "expected_output": "A structured Impeccable improvement workflow that captures existing design tokens first, runs P0-P3 diagnostics, applies targeted steering and responsive hardening commands, optionally iterates in Live Mode, and validates with `npx impeccable detect`.",
       "files": [],
@@ -26,6 +28,7 @@
     },
     {
       "id": 3,
+      "kind": "edge-case",
       "prompt": "Set up `npx impeccable detect` in GitHub Actions for `src/`, explain what exit codes to handle, and exempt our brand font `Inter` so CI stops failing on it without disabling font checks everywhere.",
       "expected_output": "Provides a GitHub Actions step using `--github` or `--sarif`, accurately documents exit codes 0, 1, and 2, and uses `npx impeccable ignores add-value` to scope the exemption to `Inter` with a reason.",
       "files": [],
@@ -37,6 +40,7 @@
     },
     {
       "id": 4,
+      "kind": "near-miss",
       "prompt": "Scaffold a brand-new Astro v6 website with React, Tailwind CSS v4, shadcn/ui, and a JWT authentication backend API in Postgres.",
       "expected_output": "Respects the capability boundary by routing Astro + React + shadcn/ui project scaffolding to the `astro-project` skill and identifying backend JWT/Postgres API development as outside `impeccable-skill`'s scope.",
       "files": [],

@@ -13,8 +13,8 @@ The examples use these placeholders:
   plugin
 
 For this repository, the source URL is
-`https://github.com/Starraider/ai-typo3-migrator-plugin` and the plugin name
-is `ai-typo3-migrator-plugin`.
+`https://github.com/Starraider/astro-skills` and the plugin name
+is `astro-skills`.
 
 Review the plugin before installing it. A plugin can contain instructions,
 scripts, and MCP server definitions that cause code to run on your machine.
@@ -227,9 +227,9 @@ directory in user or workspace settings:
 Set `chat.plugins.enabled` to `true` if plugin support has been disabled in the
 current VS Code profile.
 
-[antigravity-skills]: skill-installation.md#antigravity
-[opencode-skills]: skill-installation.md#opencode
-[qoder-skills]: skill-installation.md#qoder
-[trae-skills]: skill-installation.md#trae
-[windsurf-skills]: skill-installation.md#windsurf
-[zed-skills]: skill-installation.md#zed
+[antigravity-skills]: README.md#individual-skill-installation
+[opencode-skills]: README.md#individual-skill-installation
+[qoder-skills]: README.md#individual-skill-installation
+[trae-skills]: README.md#individual-skill-installation
+[windsurf-skills]: README.md#individual-skill-installation
+[zed-skills]: README.md#individual-skill-installation

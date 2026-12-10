@@ -66,8 +66,8 @@ For client discovery, confirm `astro-project` appears in `/skills` (Codex, Qoder
 
 ## Related skills
 
-None (justified: no sibling skills exist in this repository yet; `astro-project` is standalone and covers end-to-end project creation).
+- [impeccable-skill](../impeccable-skill/SKILL.md) — Use after scaffolding an Astro site with `astro-project` to install Impeccable, initialize `PRODUCT.md`/`DESIGN.md`, and refine or audit the UI.
 
 ## License
 
-No repository license file is currently present in this workspace. Choose and add a license file (for example, MIT) at the repository root before publishing.
+Licensed under the Creative Commons Attribution 4.0 International Public License; see [LICENSE](../../LICENSE).

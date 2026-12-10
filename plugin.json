@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "astro-skills",
+  "version": "1.0.0",
+  "description": "Agent Skills for scaffolding Astro + React + Tailwind CSS v4 + shadcn/ui projects and refining website UI design with Impeccable.",
+  "author": {
+    "name": "Sven Kalbhenn",
+    "email": "sven@skom.de",
+    "url": "https://www.skom.de"
+  },
+  "homepage": "https://github.com/Starraider/astro-skills",
+  "repository": "https://github.com/Starraider/astro-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "astro",
+    "react",
+    "tailwind",
+    "shadcn",
+    "impeccable",
+    "ui-design",
+    "agent-skills",
+    "agent-plugin"
+  ]
+}
