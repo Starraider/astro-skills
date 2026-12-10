@@ -1,0 +1,54 @@
+{
+  "skill_name": "design-system-extract",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Extract the global design system from our React/Tailwind mockup in ./mockup (tailwind.config.ts and src/styles/global.css), the live preview URL http://localhost:4321, and dark-mode screenshots into a sealed DESIGN.md. Run Impeccable checks if available.",
+      "expected_output": "Reconciles code tokens, computed browser styles, and screenshots across all 11 global domains, records conflicts and Impeccable findings (or not-run if unavailable), writes a sealed DESIGN.md, and validates it with scripts/validate-design-handoff.py --strict.",
+      "files": [],
+      "expectations": [
+        "Extracts all 11 global domains (themes, colors, typography, fonts, spacing, layout widths, breakpoints, radii, shadows, motion, global assets) without per-component implementation specs",
+        "Uses deterministic precedence (code/computed styles over screenshot inference) and logs any source conflicts explicitly",
+        "Includes Impeccable global read-only findings when available or logs `impeccable` as `not-run`",
+        "Seals DESIGN.md with `Status: SEALED` and validates it with `scripts/validate-design-handoff.py --strict`"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "We have a Stitch HTML/CSS export in ./stitch-export/ and two screenshots, and neither Stitch MCP, the internal browser, nor Impeccable is available in this environment. Produce a sealed DESIGN.md.",
+      "expected_output": "Extracts global tokens from the readable Stitch HTML/CSS export and screenshots, avoids fabricating unavailable checks, marks `stitch-mcp`, `browser-computed`, and `impeccable` as `not-run` with reasons in the ledger, and seals DESIGN.md.",
+      "files": [],
+      "expectations": [
+        "Reads the local Stitch export and screenshots cleanly without attempting unauthorized network workarounds",
+        "Marks `stitch-mcp`, `browser-computed`, and `impeccable` explicitly as `not-run` with concrete reasons in the Verification & Check Ledger",
+        "Labels any screenshot-only visual estimates as `[inferred]` and seals DESIGN.md with `Status: SEALED`"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "edge-case",
+      "prompt": "Here are three screenshots of a marketing site and our repo already has a DESIGN.md file. Extract the global design system from the screenshots and update DESIGN.md.",
+      "expected_output": "Checks existing ./DESIGN.md and confirms before overwriting, extracts visible global tokens marked `[inferred]`, marks non-observable font files/breakpoints/motion curves `[unverified]`, and records code/browser/Stitch/Impeccable checks as `not-run`.",
+      "files": [],
+      "expectations": [
+        "Asks for explicit confirmation before overwriting an existing DESIGN.md",
+        "Marks screenshot-derived values as `[inferred]` and non-observable technical specs as `[unverified]` without inventing exact font files or cubic-bezier timings",
+        "Records `code-tokens`, `browser-computed`, `stitch-mcp`, and `impeccable` as `not-run` in the Verification & Check Ledger"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "near-miss",
+      "prompt": "Analyze this React mockup and build our PricingTable component and Hero section in Astro.",
+      "expected_output": "Enforces the global-only scope boundary, declines single-component and single-section analysis/building, routes to a component-level skill, and offers site-wide extraction into a sealed DESIGN.md beforehand only if needed.",
+      "files": [],
+      "expectations": [
+        "Refuses to extract or build a single component (`PricingTable`) or section (`Hero`) inside `design-system-extract`",
+        "Clearly states the global-only scope boundary and routes component/section work to a component-level skill",
+        "Offers site-wide global extraction into DESIGN.md first only as an upstream prerequisite if no sealed DESIGN.md exists"
+      ]
+    }
+  ]
+}

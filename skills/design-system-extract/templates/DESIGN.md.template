@@ -1,0 +1,176 @@
+# Design System — {{PROJECT_NAME}}
+
+| Field | Value |
+| --- | --- |
+| Document Status | SEALED |
+| Scope | Global Design System Only |
+| Extracted On | {{TIMESTAMP_UTC}} |
+| Sources Combined | {{SOURCES_SUMMARY}} |
+| Impeccable Status | {{IMPECCABLE_STATUS}} |
+| Confidence Level | {{CONFIDENCE_LEVEL}} |
+
+> **Scope Boundary:** This document specifies site-wide design tokens and global visual rules only. It intentionally omits individual component, section, or page implementations.
+
+---
+
+## 1. Themes & Modes
+
+- **Default Mode:** {{DEFAULT_MODE}}
+- **Supported Modes:** {{SUPPORTED_MODES}}
+- **Switch Mechanism:** {{THEME_SWITCH_MECHANISM}}
+- **Color Scheme Declaration:** {{COLOR_SCHEME_RULE}}
+
+## 2. Colors
+
+| Semantic Token | CSS Variable | Tailwind Token | Light Value | Dark Value | Provenance |
+| --- | --- | --- | --- | --- | --- |
+| Background | `--background` | `bg-background` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Foreground | `--foreground` | `text-foreground` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Surface / Card | `--card` | `bg-card` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Primary Brand | `--primary` | `bg-primary` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Primary Foreground | `--primary-foreground` | `text-primary-foreground` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Secondary | `--secondary` | `bg-secondary` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Muted / Subtle | `--muted` | `bg-muted` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Muted Foreground | `--muted-foreground` | `text-muted-foreground` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Accent | `--accent` | `bg-accent` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Border / Divider | `--border` | `border-border` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Focus Ring | `--ring` | `ring-ring` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+| Destructive / Error | `--destructive` | `text-destructive` | {{VALUE}} | {{VALUE}} | {{SOURCE}} |
+
+## 3. Typography
+
+- **Root Font Size:** {{ROOT_FONT_SIZE}}
+- **Default Body Measure:** {{BODY_MEASURE}}
+
+| Role | Token / Utility | Font Stack | Size (rem / px) | Line Height | Letter Spacing | Weight | Provenance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Display | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| H1 | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| H2 | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| H3 | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| Body | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| Small / UI | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| Caption / Overline | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+| Code / Mono | {{TOKEN}} | {{STACK}} | {{SIZE}} | {{LH}} | {{LS}} | {{WEIGHT}} | {{SOURCE}} |
+
+## 4. Fonts
+
+| Role | Family | Fallback Stack | Source / Delivery | Weights & Styles | `font-display` | Provenance |
+| --- | --- | --- | --- | --- | --- | --- |
+| Display / Heading | {{FAMILY}} | {{FALLBACK}} | {{SOURCE_DELIVERY}} | {{WEIGHTS}} | {{FONT_DISPLAY}} | {{SOURCE}} |
+| Body / UI | {{FAMILY}} | {{FALLBACK}} | {{SOURCE_DELIVERY}} | {{WEIGHTS}} | {{FONT_DISPLAY}} | {{SOURCE}} |
+| Monospace | {{FAMILY}} | {{FALLBACK}} | {{SOURCE_DELIVERY}} | {{WEIGHTS}} | {{FONT_DISPLAY}} | {{SOURCE}} |
+
+## 5. Spacing
+
+- **Base Unit:** {{SPACING_BASE_UNIT}}
+- **Scale & Rhythm Notes:** {{SPACING_RHYTHM_NOTES}}
+
+| Token / Step | CSS / Tailwind | Value | Intended Global Use | Provenance |
+| --- | --- | --- | --- | --- |
+| `xs` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+| `sm` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+| `md` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+| `lg` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+| `xl` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+| `section-y` | {{TOKEN}} | {{VALUE}} | {{USAGE}} | {{SOURCE}} |
+
+## 6. Layout Widths
+
+| Container / Role | Token / Utility | Max Width | Horizontal Gutter | Grid Columns / Notes | Provenance |
+| --- | --- | --- | --- | --- | --- |
+| Page Container | {{TOKEN}} | {{MAX_WIDTH}} | {{GUTTER}} | {{NOTES}} | {{SOURCE}} |
+| Narrow / Reading | {{TOKEN}} | {{MAX_WIDTH}} | {{GUTTER}} | {{NOTES}} | {{SOURCE}} |
+| Wide / Full-bleed | {{TOKEN}} | {{MAX_WIDTH}} | {{GUTTER}} | {{NOTES}} | {{SOURCE}} |
+
+## 7. Breakpoints
+
+| Name | Min Width | Target Viewport Class | Layout Behavior Notes | Provenance |
+| --- | --- | --- | --- | --- |
+| `sm` | {{VALUE}} | Large phone | {{NOTES}} | {{SOURCE}} |
+| `md` | {{VALUE}} | Tablet | {{NOTES}} | {{SOURCE}} |
+| `lg` | {{VALUE}} | Laptop / Desktop | {{NOTES}} | {{SOURCE}} |
+| `xl` | {{VALUE}} | Wide desktop | {{NOTES}} | {{SOURCE}} |
+| `2xl` | {{VALUE}} | Ultra-wide | {{NOTES}} | {{SOURCE}} |
+
+## 8. Radii
+
+- **Base Radius (`--radius`):** {{BASE_RADIUS}}
+- **Default Border Width & Style:** {{BORDER_WIDTH_STYLE}}
+
+| Token | CSS Variable / Utility | Value | Global Application | Provenance |
+| --- | --- | --- | --- | --- |
+| `sm` | `--radius-sm` | {{VALUE}} | Small controls / badges | {{SOURCE}} |
+| `md` | `--radius-md` | {{VALUE}} | Inputs / buttons | {{SOURCE}} |
+| `lg` | `--radius-lg` | {{VALUE}} | Cards / panels | {{SOURCE}} |
+| `xl` | `--radius-xl` | {{VALUE}} | Modals / feature containers | {{SOURCE}} |
+| `full` | `rounded-full` | `9999px` | Pills / avatars | {{SOURCE}} |
+
+## 9. Shadows
+
+- **Elevation Style:** {{ELEVATION_STYLE}}
+- **Global Z-Index Scale:** {{Z_INDEX_SCALE}}
+
+| Token | CSS Variable / Utility | Value | Global Application | Provenance |
+| --- | --- | --- | --- | --- |
+| `shadow-sm` | `--shadow-sm` | {{VALUE}} | Subtle surface lift | {{SOURCE}} |
+| `shadow-md` | `--shadow-md` | {{VALUE}} | Raised cards / dropdowns | {{SOURCE}} |
+| `shadow-lg` | `--shadow-lg` | {{VALUE}} | Overlays / dialogs | {{SOURCE}} |
+| `focus-ring` | `--ring` | {{VALUE}} | Keyboard focus indicator | {{SOURCE}} |
+
+## 10. Motion
+
+- **Reduced Motion Policy:** {{REDUCED_MOTION_POLICY}}
+- **Default Transition:** {{DEFAULT_TRANSITION}}
+
+| Token | Duration | Easing | Global Usage | Provenance |
+| --- | --- | --- | --- | --- |
+| `fast` | {{DURATION}} | {{EASING}} | Micro-interactions, hover/focus | {{SOURCE}} |
+| `normal` | {{DURATION}} | {{EASING}} | Panels, drawers, theme switch | {{SOURCE}} |
+| `slow` | {{DURATION}} | {{EASING}} | Page/reveal transitions | {{SOURCE}} |
+
+## 11. Global Assets
+
+| Asset Role | Path / URL | Format | Theme Variant / Notes | Provenance |
+| --- | --- | --- | --- | --- |
+| Brand Logo (Light) | {{PATH_OR_URL}} | {{FORMAT}} | {{NOTES}} | {{SOURCE}} |
+| Brand Logo (Dark) | {{PATH_OR_URL}} | {{FORMAT}} | {{NOTES}} | {{SOURCE}} |
+| Favicon / App Icons | {{PATH_OR_URL}} | {{FORMAT}} | {{NOTES}} | {{SOURCE}} |
+| Icon System | {{LIBRARY_OR_SPRITE}} | {{FORMAT}} | Stroke width / sizing defaults | {{SOURCE}} |
+
+---
+
+## Source Inventory & Provenance
+
+| Source | Type | Status | Precedence | Notes |
+| --- | --- | --- | --- | --- |
+| {{SOURCE_NAME}} | {{TYPE}} | `inspected` / `partial` / `not-run` | {{RANK}} | {{NOTES}} |
+
+## Conflicts, Inferred Values & Open Gaps
+
+| Area | Sources | Resolution or Marker | Notes |
+| --- | --- | --- | --- |
+| {{AREA}} | {{SOURCES}} | {{RESOLUTION_OR_MARKER}} | {{NOTES}} |
+
+## Design Health & Impeccable Notes
+
+{{IMPECCABLE_NOTES}}
+
+## Verification & Check Ledger
+
+| Check | Status | Evidence / Reason |
+| --- | --- | --- |
+| `code-tokens` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `browser-computed` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `stitch-mcp` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `exports` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `screenshots-visual` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `impeccable` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `handoff-seal-validation` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+
+## Handoff Seal
+
+- **Status:** SEALED
+- **Scope:** Global Design System Only (no single-component, section, or page implementation specs)
+- **Sealed At:** {{TIMESTAMP_UTC}}
+- **Consumer Contract:** Downstream component, section, and page skills MUST treat this sealed `DESIGN.md` as the authoritative source for global tokens, MUST NOT silently invent or override global values, and MUST route any required global token additions back to a global design-system update.
