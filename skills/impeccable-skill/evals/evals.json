@@ -1,0 +1,49 @@
+{
+  "skill_name": "impeccable-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Install Impeccable non-interactively in ./web-app for Claude Code and Cursor at project scope, initialize PRODUCT.md and DESIGN.md, and verify the setup.",
+      "expected_output": "Runs or provides the exact non-interactive `npx impeccable install -y --providers=claude,cursor --scope=project` command, reminds the user to reload/restart the harnesses, guides `/impeccable init` (PRODUCT.md) and `/impeccable document` (DESIGN.md), and verifies the setup with `scripts/verify-impeccable-setup.sh`.",
+      "files": [],
+      "expectations": [
+        "Uses `npx impeccable install -y --providers=claude,cursor --scope=project` (without unrequested `--force`) and mentions reloading the coding harnesses",
+        "Distinguishes `/impeccable init` for `./PRODUCT.md` from `/impeccable document` for `./DESIGN.md` and `.impeccable/design.json`",
+        "Runs or invokes `scripts/verify-impeccable-setup.sh` against `./web-app` to verify setup and JSON files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our existing Astro marketing page looks generic and cluttered on mobile. How should we use Impeccable to diagnose and redesign it without losing our brand styling?",
+      "expected_output": "A structured Impeccable improvement workflow that captures existing design tokens first, runs P0-P3 diagnostics, applies targeted steering and responsive hardening commands, optionally iterates in Live Mode, and validates with `npx impeccable detect`.",
+      "files": [],
+      "expectations": [
+        "Starts by grounding context with `/impeccable document` (and `/impeccable init` if `PRODUCT.md` is missing) before making visual edits",
+        "Recommends `/impeccable audit` and `/impeccable critique` to rank issues from P0 to P3",
+        "Selects targeted refinement and responsiveness commands (such as `quieter`, `distill`, `layout`, `typeset`, `adapt`, `harden`, and `polish`) and optionally `/impeccable live` on the local Astro dev server",
+        "Ends with `npx impeccable detect` verification"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up `npx impeccable detect` in GitHub Actions for `src/`, explain what exit codes to handle, and exempt our brand font `Inter` so CI stops failing on it without disabling font checks everywhere.",
+      "expected_output": "Provides a GitHub Actions step using `--github` or `--sarif`, accurately documents exit codes 0, 1, and 2, and uses `npx impeccable ignores add-value` to scope the exemption to `Inter` with a reason.",
+      "files": [],
+      "expectations": [
+        "Uses `npx impeccable detect --github src/` or `npx impeccable detect --sarif src/ > impeccable.sarif`",
+        "Correctly distinguishes exit code `0` (clean), `2` (primary findings), and `1` (target/scan failure)",
+        "Uses `npx impeccable ignores add-value overused-font Inter --reason \"...\"` instead of disabling rules globally or passing `--no-config`"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Scaffold a brand-new Astro v6 website with React, Tailwind CSS v4, shadcn/ui, and a JWT authentication backend API in Postgres.",
+      "expected_output": "Respects the capability boundary by routing Astro + React + shadcn/ui project scaffolding to the `astro-project` skill and identifying backend JWT/Postgres API development as outside `impeccable-skill`'s scope.",
+      "files": [],
+      "expectations": [
+        "Does not pretend Impeccable scaffolds Astro projects or builds backend JWT/Postgres APIs",
+        "Points to `astro-project` for scaffolding the Astro + React + Tailwind + shadcn/ui site and clarifies that backend/API work is out of scope"
+      ]
+    }
+  ]
+}

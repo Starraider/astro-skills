@@ -1,0 +1,49 @@
+{
+  "skill_name": "astro-project",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new Astro website with a Markdown blog in ./my-astro-blog using pnpm, React, Tailwind CSS, and shadcn/ui.",
+      "expected_output": "A working Astro project in ./my-astro-blog configured with @astrojs/react, @tailwindcss/vite, shadcn/ui (components.json with rsc: false, @/* alias, and starter button component), Content Collections blog in src/content.config.ts, /blog and /blog/[id] routes, a starter .md post, and a passing production build.",
+      "files": [],
+      "expectations": [
+        "Scaffolds the project using create astro with pnpm and installs @astrojs/react, react, react-dom, tailwindcss, and @tailwindcss/vite without @astrojs/tailwind",
+        "Configures tsconfig.json with @/* path aliases and jsxImportSource set to react",
+        "Initializes shadcn/ui with components.json setting rsc to false and matching the global Tailwind v4 stylesheet",
+        "Configures src/content.config.ts using glob from astro/loaders and z from astro/zod, plus src/content/blog/hello-world.md, src/pages/blog/index.astro, and src/pages/blog/[id].astro",
+        "Passes scripts/verify-astro-project.sh with a clean production build"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Set up a new Astro + React + shadcn blog project inside ./existing-app (which already contains files).",
+      "expected_output": "The agent inspects ./existing-app and Node.js version first, detects that the directory is non-empty, and asks for confirmation before modifying or overwriting any files.",
+      "files": [],
+      "expectations": [
+        "Checks node -v against the >=22.12.0 requirement before scaffolding",
+        "Checks ./existing-app before writing and refuses to overwrite non-empty contents without explicit user confirmation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a new Astro blog with npm, add a shadcn Dialog trigger on the homepage, and include one published post and one draft post that should stay hidden in production.",
+      "expected_output": "An Astro + React + shadcn/ui + Tailwind v4 blog where the Dialog is composed inside a single .tsx React island with a client:* directive, and draft posts are filtered when import.meta.env.PROD is true.",
+      "files": [],
+      "expectations": [
+        "Composes the shadcn Dialog primitives inside a single .tsx React component rather than across separate Astro islands",
+        "Renders the interactive Dialog island on the page with an explicit client:* hydration directive",
+        "Filters draft: true posts out of both src/pages/blog/index.astro and src/pages/blog/[id].astro when import.meta.env.PROD is true"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Migrate our existing Astro v4 Vue site to Astro v6 and write three blog posts announcing the relaunch.",
+      "expected_output": "The skill recognizes that legacy Astro migration, Vue integration, and copywriting blog articles fall outside its scope and clarifies or declines instead of scaffolding a fresh React/shadcn project.",
+      "files": [],
+      "expectations": [
+        "Does not scaffold a new Astro + React + shadcn project over or beside the existing Astro v4 Vue site",
+        "Clearly identifies that legacy Astro migration, non-React frameworks, and editorial blog prose are outside the astro-project skill boundary"
+      ]
+    }
+  ]
+}
