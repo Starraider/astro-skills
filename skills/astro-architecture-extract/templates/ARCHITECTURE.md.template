@@ -1,0 +1,138 @@
+# Astro Architecture — {{PROJECT_NAME}}
+
+| Field | Value |
+| --- | --- |
+| Document Status | SEALED |
+| Scope | Astro + React Website Architecture Only |
+| Extracted On | {{TIMESTAMP_UTC}} |
+| Sources Combined | {{SOURCES_SUMMARY}} |
+| Design System Ref | {{DESIGN_SYSTEM_REF}} |
+| Impeccable Status | {{IMPECCABLE_STATUS}} |
+| Confidence Level | {{CONFIDENCE_LEVEL}} |
+
+> **Scope Boundary:** This document specifies the Astro + React website architecture (pages, layouts, Astro vs. React islands, Content Collections, multilanguage/i18n plan, integrations, and build order). Global visual tokens belong in `DESIGN.md`; actual project scaffolding and implementation belong in downstream build steps.
+
+---
+
+## 1. Site Overview & Rendering Strategy
+
+- **Target Stack:** Astro v6+, React (`@astrojs/react`), Tailwind CSS v4 (`@tailwindcss/vite`), `shadcn/ui` (`@/*` alias)
+- **Rendering Mode:** {{RENDERING_MODE}}
+- **Server Adapter Need:** {{ADAPTER_REQUIREMENT}}
+- **Product & Design References:** {{CONTEXT_REFS}}
+- **Architectural Summary:** {{ARCHITECTURAL_SUMMARY}}
+
+## 2. Pages, Routes & Layouts
+
+### Layouts
+
+| Layout | Target File | Purpose | Shared Chrome & Slots | Used By Pages | Provenance |
+| --- | --- | --- | --- | --- | --- |
+| {{LAYOUT_NAME}} | `src/layouts/{{LAYOUT_FILE}}` | {{PURPOSE}} | {{CHROME_AND_SLOTS}} | {{PAGES}} | {{SOURCE}} |
+
+### Pages & Routes
+
+| Route Pattern | Astro File | Layout | Rendering | Key Sections | Collections / Data | Provenance |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{ROUTE_PATTERN}} | `src/pages/{{PAGE_FILE}}` | {{LAYOUT_NAME}} | `static` / `ssr` | {{SECTIONS}} | {{COLLECTIONS_OR_NONE}} | {{SOURCE}} |
+
+- **Redirects, Pagination & Error Routes:** {{REDIRECTS_AND_ERRORS}}
+
+## 3. Astro & React Components
+
+### Static Astro Components (`.astro`, Zero JS)
+
+| Component | Target Path | Purpose | Props & Slots | Provenance |
+| --- | --- | --- | --- | --- |
+| {{COMPONENT_NAME}} | `src/components/{{ASTRO_FILE}}` | {{PURPOSE}} | {{PROPS_SLOTS}} | {{SOURCE}} |
+
+### Interactive React Islands (`.tsx`)
+
+| Component | Target Path | Why React Island | Hydration Directive | `shadcn/ui` Primitives | Cross-Island State | Provenance |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{ISLAND_NAME}} | `src/components/{{TSX_FILE}}` | {{INTERACTIVITY_REASON}} | `client:{{DIRECTIVE}}` | {{SHADCN_PRIMITIVES}} | {{STATE_APPROACH}} | {{SOURCE}} |
+
+- **Island Boundary & Compound-Primitive Rules:** Wrap compound `shadcn/ui` / Radix primitives (`Dialog`, `Sheet`, `DropdownMenu`, `Popover`, `Tabs`, `Select`, `Accordion`) in a single `.tsx` island; render static UI in `.astro` without `client:*`.
+
+## 4. Content Collections & Data Model
+
+### Collections Inventory (`src/content.config.ts`)
+
+| Collection | Loader | Content Path | Format | Used By Routes | Provenance |
+| --- | --- | --- | --- | --- | --- |
+| {{COLLECTION_NAME}} | `glob` / `file` | `src/content/{{PATH}}` | `.md` / `.mdx` / `.json` | {{ROUTES}} | {{SOURCE}} |
+
+### Proposed Collection Schemas & Entry Rules
+
+- **Content Layer API:** Use `defineCollection` from `astro:content`, `glob`/`file` from `astro/loaders`, and `z` from `astro/zod`; query via `getCollection`/`getEntry`, identify entries via `entry.id`, render via `await render(entry)`, and run `astro sync` after schema edits.
+- **Schema Summary (`{{COLLECTION_NAME}}`):** {{SCHEMA_FIELDS_AND_DRAFT_RULE}}
+- **Static Pages vs. Collections Rationale:** {{COLLECTION_RATIONALE}}
+
+## 5. Multilanguage & i18n Support
+
+- **i18n Classification:** {{I18N_CLASSIFICATION}}
+- **Observed Languages & Signals:** {{OBSERVED_LOCALES_AND_SIGNALS}}
+- **Astro `i18n` Config (`astro.config.mjs`):** {{ASTRO_I18N_CONFIG}}
+- **Localized Routes & Slug Mapping:** {{LOCALIZED_ROUTING_STRATEGY}}
+- **Localized Content & UI Dictionaries:** {{CONTENT_AND_UI_TRANSLATION_STRATEGY}}
+- **Switcher, RTL & SEO (`lang` / `dir` / `hreflang`):** {{SWITCHER_RTL_HREFLANG_STRATEGY}}
+- **Provenance:** {{I18N_PROVENANCE}}
+
+## 6. Navigation, Forms & Integrations
+
+- **Primary, Secondary & Footer Navigation:** {{NAVIGATION_STRUCTURE}}
+- **Forms, Actions & API Endpoints:** {{FORMS_AND_ENDPOINTS}}
+- **Search, Filtering & Third-Party Embeds:** {{SEARCH_AND_EMBEDS}}
+- **Recommended Astro Integrations & Packages:** {{ASTRO_INTEGRATIONS}}
+
+## 7. Recommended Directory Structure & Build Order
+
+### Target `src/` Layout
+
+```text
+{{TARGET_SRC_TREE}}
+```
+
+### Recommended Build Order
+
+1. {{BUILD_STEP_1}}
+2. {{BUILD_STEP_2}}
+3. {{BUILD_STEP_3}}
+4. {{BUILD_STEP_4}}
+
+---
+
+## Source Inventory & Provenance
+
+| Source | Type | Status | Precedence | Notes |
+| --- | --- | --- | --- | --- |
+| {{SOURCE_NAME}} | {{TYPE}} | `inspected` / `partial` / `not-run` | {{RANK}} | {{NOTES}} |
+
+## Conflicts, Inferred Decisions & Open Gaps
+
+| Area | Sources | Resolution or Marker | Notes |
+| --- | --- | --- | --- |
+| {{AREA}} | {{SOURCES}} | {{RESOLUTION_OR_MARKER}} | {{NOTES}} |
+
+## Architecture Health & Impeccable Notes
+
+{{IMPECCABLE_NOTES}}
+
+## Verification & Check Ledger
+
+| Check | Status | Evidence / Reason |
+| --- | --- | --- |
+| `code-structure` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `browser-inspection` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `stitch-mcp` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `exports` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `screenshots-visual` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `impeccable` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+| `handoff-seal-validation` | {{STATUS}} | {{EVIDENCE_OR_REASON}} |
+
+## Handoff Seal
+
+- **Status:** SEALED
+- **Scope:** Astro + React Website Architecture Only (global visual tokens belong in `DESIGN.md`)
+- **Sealed At:** {{TIMESTAMP_UTC}}
+- **Consumer Contract:** Downstream scaffolding and implementation steps MUST treat this sealed `ARCHITECTURE.md` as the authoritative structural blueprint for pages, `.astro` vs. React islands (`client:*`), Astro Content Layer collections (`src/content.config.ts`), and multilanguage/i18n routing, MUST NOT silently introduce legacy Astro collection APIs or unapproved SSR/island drift, and MUST defer visual design tokens to `DESIGN.md`.

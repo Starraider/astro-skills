@@ -67,6 +67,7 @@ For client discovery, confirm `astro-project` appears in `/skills` (Codex, Qoder
 ## Related skills
 
 - [design-system-extract](../design-system-extract/SKILL.md) — Use before building components to extract global design tokens from a mockup, URL, Stitch design, export, or screenshots into a sealed `DESIGN.md`.
+- [astro-architecture-extract](../astro-architecture-extract/SKILL.md) — Use before scaffolding to extract pages, layouts, Astro vs. React islands, Content Collections, and multilanguage support into a sealed `ARCHITECTURE.md` handoff.
 - [impeccable-skill](../impeccable-skill/SKILL.md) — Use after scaffolding an Astro site with `astro-project` to install Impeccable, initialize `PRODUCT.md`/`DESIGN.md`, and refine or audit the UI.
 
 ## License

@@ -72,6 +72,7 @@ For client discovery, confirm `design-system-extract` appears in `/skills` (Code
 
 ## Related skills
 
+- [astro-architecture-extract](../astro-architecture-extract/SKILL.md) — Use alongside `design-system-extract` to extract pages, layouts, Astro vs. React islands, Content Collections, and multilanguage support into a sealed `ARCHITECTURE.md` handoff.
 - [impeccable-skill](../impeccable-skill/SKILL.md) — Optional companion for `DESIGN.md` conventions and deterministic global `npx impeccable detect` checks, as well as downstream UI refinement after extraction.
 - [astro-project](../astro-project/SKILL.md) — Scaffolds a new Astro + React + Tailwind CSS v4 + shadcn/ui project where the extracted `DESIGN.md` tokens can be applied.
 

@@ -1,0 +1,54 @@
+{
+  "skill_name": "astro-architecture-extract",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Extract the Astro + React website architecture from our React/Tailwind mockup in ./mockup (src/App.tsx and src/components/), the live URL http://localhost:4321, and desktop/mobile screenshots into a sealed ARCHITECTURE.md. Run Impeccable checks if available.",
+      "expected_output": "Reconciles code routes/components, live browser DOM/routes, and screenshots into pages/layouts, static .astro vs. hydrated .tsx islands (with client:* directives and compound shadcn single-island boundaries), Astro Content Layer collections (src/content.config.ts), and i18n classification; includes Impeccable findings or logs impeccable as not-run; writes and validates a sealed ARCHITECTURE.md.",
+      "files": [],
+      "expectations": [
+        "Maps UI components cleanly into zero-JS .astro components vs. hydrated .tsx React islands with explicit client:* directives and single-island boundaries for compound shadcn/ui primitives",
+        "Specifies Astro v6 Content Layer collections using src/content.config.ts, astro/loaders, astro/zod, entry.id, and render(entry) rather than legacy src/content/config.ts or post.slug",
+        "Explicitly classifies multilanguage/i18n support and logs source conflicts, Impeccable findings (or not-run), and Status: SEALED",
+        "Validates ARCHITECTURE.md with scripts/validate-architecture-handoff.py --strict"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "We have a Stitch HTML/screenshot export in ./stitch-export/ and a sitemap.xml export, and neither Stitch MCP, the internal browser, nor Impeccable is available in this environment. Produce a sealed ARCHITECTURE.md.",
+      "expected_output": "Extracts pages, layouts, React island candidates, content collection types, and i18n signals from the local Stitch export and sitemap.xml without unauthorized network workarounds, marks stitch-mcp, browser-inspection, and impeccable as not-run with reasons in the ledger, and seals ARCHITECTURE.md.",
+      "files": [],
+      "expectations": [
+        "Reads local Stitch exports and sitemap.xml cleanly without attempting network bypasses",
+        "Marks stitch-mcp, browser-inspection, and impeccable explicitly as not-run with concrete reasons in the Verification & Check Ledger",
+        "Seals ARCHITECTURE.md with Status: SEALED and passes scripts/validate-architecture-handoff.py --strict"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "edge-case",
+      "prompt": "Here are desktop and mobile screenshots showing English/German language switching and a blog section, and our workspace already has an ARCHITECTURE.md file. Extract the architecture and update ARCHITECTURE.md.",
+      "expected_output": "Checks existing ./ARCHITECTURE.md and asks for confirmation before overwriting, classifies multilanguage support (EN/DE Astro i18n routing, localized collections, UI dictionaries, switcher, hreflang), marks visual-only deductions [inferred] and unobservable backend/API specs [unverified], and logs code-structure, browser-inspection, stitch-mcp, and impeccable as not-run.",
+      "files": [],
+      "expectations": [
+        "Asks for explicit confirmation before overwriting an existing ARCHITECTURE.md",
+        "Recommends Astro i18n configuration, localized Content Collections, UI string dictionaries, and hreflang tags for the observed EN/DE switcher",
+        "Labels pixel-only deductions as [inferred], non-observable internals as [unverified], and records unavailable checks as not-run"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "near-miss",
+      "prompt": "Extract our color palette, typography scale, and spacing tokens from ./mockup, scaffold the Astro project in ./web, and build the PricingTable React component.",
+      "expected_output": "Enforces the architecture-only scope boundary: redirects global visual token extraction to design-system-extract, project scaffolding to astro-project, and refuses single-component implementation inside astro-architecture-extract.",
+      "files": [],
+      "expectations": [
+        "Declines extracting global visual tokens inside astro-architecture-extract and routes that request to design-system-extract",
+        "Declines scaffolding the Astro project or building PricingTable inside astro-architecture-extract and routes scaffolding to astro-project",
+        "Clarifies that astro-architecture-extract produces only the sealed ARCHITECTURE.md structural blueprint"
+      ]
+    }
+  ]
+}

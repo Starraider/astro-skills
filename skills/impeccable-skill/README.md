@@ -70,6 +70,7 @@ For client discovery, confirm `impeccable-skill` appears in `/skills` (Codex, Qo
 ## Related skills
 
 - [design-system-extract](../design-system-extract/SKILL.md) — Use beforehand to extract a site-wide global design system from mockups, URLs, Stitch designs, exports, or screenshots into a sealed `DESIGN.md` handoff.
+- [astro-architecture-extract](../astro-architecture-extract/SKILL.md) — Use beforehand to extract the Astro + React website architecture (pages, islands, Content Collections, multilanguage support) into a sealed `ARCHITECTURE.md` handoff.
 - [astro-project](../astro-project/SKILL.md) — Use `astro-project` first when scaffolding a new Astro + React + Tailwind CSS v4 + shadcn/ui site from scratch, then use `impeccable-skill` to set up Impeccable and craft or refine the design.
 
 ## License
